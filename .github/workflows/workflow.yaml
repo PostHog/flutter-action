@@ -17,9 +17,9 @@ jobs:
 
     steps:
       - name: Clone repository
-        uses: actions/checkout@v6
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Run shellcheck
-        uses: ludeeus/action-shellcheck@master
+        uses: ludeeus/action-shellcheck@00cae500b08a931fb5698e11e79bfbd38e612a38 # 2.0.0
 
   test_channel:
     runs-on: ${{ matrix.operating-system }}
@@ -42,7 +42,7 @@ jobs:
 
     steps:
       - name: Clone repository
-        uses: actions/checkout@v6
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - id: flutter-action
         uses: ./
         with:
@@ -50,15 +50,21 @@ jobs:
           dry-run: ${{ matrix.dry-run }}
           git-source: ${{ matrix.git-source }}
       - name: Echo outputs
+        env:
+          CACHE_PATH: ${{ steps.flutter-action.outputs.CACHE-PATH }}
+          CACHE_KEY: ${{ steps.flutter-action.outputs.CACHE-KEY }}
+          CHANNEL: ${{ steps.flutter-action.outputs.CHANNEL }}
+          VERSION: ${{ steps.flutter-action.outputs.VERSION }}
+          ARCHITECTURE: ${{ steps.flutter-action.outputs.ARCHITECTURE }}
         run: |
-          echo RUNNER-OS=${{ runner.os }}
-          echo RUNNER-ARCH=${{ runner.arch }}
+          echo "RUNNER-OS=$RUNNER_OS"
+          echo "RUNNER-ARCH=$RUNNER_ARCH"
 
-          echo CACHE-PATH=${{ steps.flutter-action.outputs.CACHE-PATH }}
-          echo CACHE-KEY=${{ steps.flutter-action.outputs.CACHE-KEY }}
-          echo CHANNEL=${{ steps.flutter-action.outputs.CHANNEL }}
-          echo VERSION=${{ steps.flutter-action.outputs.VERSION }}
-          echo ARCHITECTURE=${{ steps.flutter-action.outputs.ARCHITECTURE }}
+          echo "CACHE-PATH=$CACHE_PATH"
+          echo "CACHE-KEY=$CACHE_KEY"
+          echo "CHANNEL=$CHANNEL"
+          echo "VERSION=$VERSION"
+          echo "ARCHITECTURE=$ARCHITECTURE"
         shell: bash
       - run: dart --version
         if: ${{ matrix.dry-run != true }}
@@ -83,7 +89,7 @@ jobs:
 
     steps:
       - name: Clone repository
-        uses: actions/checkout@v6
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: ./
         with:
           channel: stable
@@ -103,7 +109,7 @@ jobs:
 
     steps:
       - name: Clone repository
-        uses: actions/checkout@v6
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: ./
         with:
           channel: stable
@@ -124,22 +130,28 @@ jobs:
 
     steps:
       - name: Clone repository
-        uses: actions/checkout@v6
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - id: flutter-action
         uses: ./
         with:
           channel: master
           flutter-version: e6ed6e9e16782a24a912e79d3100c496600aae5b # some commit made on 18/03/2026
       - name: Echo outputs
+        env:
+          CACHE_PATH: ${{ steps.flutter-action.outputs.CACHE-PATH }}
+          CACHE_KEY: ${{ steps.flutter-action.outputs.CACHE-KEY }}
+          CHANNEL: ${{ steps.flutter-action.outputs.CHANNEL }}
+          VERSION: ${{ steps.flutter-action.outputs.VERSION }}
+          ARCHITECTURE: ${{ steps.flutter-action.outputs.ARCHITECTURE }}
         run: |
-          echo RUNNER-OS=${{ runner.os }}
-          echo RUNNER-ARCH=${{ runner.arch }}
+          echo "RUNNER-OS=$RUNNER_OS"
+          echo "RUNNER-ARCH=$RUNNER_ARCH"
 
-          echo CACHE-PATH=${{ steps.flutter-action.outputs.CACHE-PATH }}
-          echo CACHE-KEY=${{ steps.flutter-action.outputs.CACHE-KEY }}
-          echo CHANNEL=${{ steps.flutter-action.outputs.CHANNEL }}
-          echo VERSION=${{ steps.flutter-action.outputs.VERSION }}
-          echo ARCHITECTURE=${{ steps.flutter-action.outputs.ARCHITECTURE }}
+          echo "CACHE-PATH=$CACHE_PATH"
+          echo "CACHE-KEY=$CACHE_KEY"
+          echo "CHANNEL=$CHANNEL"
+          echo "VERSION=$VERSION"
+          echo "ARCHITECTURE=$ARCHITECTURE"
         shell: bash
       - run: flutter --version
         shell: bash
@@ -152,7 +164,7 @@ jobs:
 
     steps:
       - name: Clone repository
-        uses: actions/checkout@v6
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Verify setup.sh fails fast on invalid or unreachable manifests
         shell: bash
         run: |
@@ -268,7 +280,7 @@ jobs:
 
     steps:
       - name: Clone repository
-        uses: actions/checkout@v6
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Verify setup.sh fails fast on invalid or unreachable manifests
         shell: bash
         run: |
