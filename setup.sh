@@ -51,7 +51,15 @@ download_archive() {
 
 	case "$archive_name" in
 	*.zip)
-		unzip -q -o "$archive_local" -d "$2"
+		# Newer Windows runner images ship 7-Zip but not unzip (subosito/flutter-action#408).
+		if check_command unzip; then
+			unzip -q -o "$archive_local" -d "$2"
+		elif check_command 7z; then
+			7z x -y -bd -o"$2" "$archive_local" >/dev/null
+		else
+			echo "unzip or 7z is required to extract $archive_name" >&2
+			exit 1
+		fi
 		;;
 	*)
 		tar xf "$archive_local" -C "$2"
